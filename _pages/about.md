@@ -29,27 +29,6 @@ My research focuses on Time Series Analysis, Foundation Models, Multimodal Learn
 </p>
 
 
-# 💻 Work Experience
-
-- *2026.03 – Now*, **Staff ML Research Scientist**, Pravah, San Francisco, CA, USA  
-
-- *2025.09 – 2026.02*, **Research Consultant**, TSMC, Hsinchu, Taiwan  
-
-- *2022.09 – 2025.02*, **Research Scientist (Intern)**, TSMC, Hsinchu, Taiwan  
-
-- *2021.01 – 2025.01*, **Research Scientist (Intern)**, GoEdge.ai, Hsinchu, Taiwan  
-
-- *2019.07 – 2020.12*, **Machine Learning Engineer**, TSMC, Hsinchu, Taiwan
-
-# 📖 Education
-
-- *2021.09 – 2026.03*, **National Yang Ming Chiao Tung University (NYCU), Taiwan**, PhD in Computer Science  
-- *2025.02 – 2026.02*, **University of California, Los Angeles (UCLA), USA**, Visiting Graduate Researcher in Computer Science  
-- *2016.09 – 2018.09*, **National Chiao Tung University (NCTU), Taiwan**, MSc in Computer Science and Engineering  
-- *2012.09 – 2016.06*, **National Chiao Tung University (NCTU), Taiwan**, BSc in Electrical and Computer Engineering
-
-# 📝 Publications
-
 <style>
 .pub {
   border: 1px solid rgba(128, 128, 128, 0.3);
@@ -218,6 +197,16 @@ details.pub[open] .pub-body {
 #pub-list.featured-only .pub:not([data-featured]) {
   display: none;
 }
+/* Work Experience: role highlights inside a .pub card */
+.job-points {
+  margin: 0 0 0.2em 1.1em;
+  padding: 0;
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+.job-points li {
+  margin: 0 0 0.25em;
+}
 .pub-more {
   margin: 0.6em 0 0;
   font-size: 0.85em;
@@ -239,6 +228,79 @@ a.resume-btn:hover {
   border-color: rgba(52, 120, 183, 0.7);
 }
 </style>
+
+# 💻 Work Experience
+
+<p class="pub-hint"><i>Click a role to expand its highlights.</i></p>
+
+<details class="pub job" open>
+  <summary><span class="pub-badge">2026.03 – Now</span> <b>Staff ML Research Scientist</b>, Pravāh, San Francisco, CA, USA
+    <span class="pub-authors">Demand Forecasting · Time Series Analysis</span>
+    <span class="pub-links"><a class="pub-link-btn" href="https://load.pravah.com">load.pravah.com</a> <a class="pub-link-btn" href="https://www.pravah.com/blog/banyan">Banyan Blog</a></span>
+  </summary>
+  <div class="pub-body">
+    <ul class="job-points">
+      <li>Lead the development of Banyan, the transformer-based load forecasting model behind Pravāh’s production platform: lowest error in all seven U.S. ISOs in a year-long benchmark against 10 other approaches, including fine-tuned time-series foundation models (nearly 25% lower error than the runner-up).</li>
+      <li>Designed and deployed probabilistic forecasting models that produce system- and utility-zone-level forecasts with uncertainty bands at 2- to 15-day horizons for all seven major U.S. grid operators (CAISO, ERCOT, ISO-NE, MISO, NYISO, PJM, SPP).</li>
+    </ul>
+  </div>
+</details>
+
+<details class="pub job">
+  <summary><span class="pub-badge">2025.09 – 2026.02</span> <b>Research Consultant</b>, TSMC, Hsinchu, Taiwan
+    <span class="pub-authors">Demand Forecasting · Time Series Analysis</span>
+  </summary>
+  <div class="pub-body">
+    <ul class="job-points">
+      <li>Advised the data science team on part demand prediction and error analysis, establishing a clear pipeline for model evaluation and improvement.</li>
+      <li>Improved prediction accuracy by 5.52% through model calibration and data-driven diagnostic analysis.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="pub job">
+  <summary><span class="pub-badge">2022.09 – 2025.02</span> <b>Research Scientist (Intern)</b>, TSMC, Hsinchu, Taiwan
+    <span class="pub-authors">Root Cause Analysis · Causal Discovery · Time Series Analysis</span>
+  </summary>
+  <div class="pub-body">
+    <ul class="job-points">
+      <li>Improved top-5 root-cause hit rate by 63–80% over the best baseline on the Sock Shop microservice benchmark by co-developing RUN, a neural Granger causal discovery model with contrastive pre-training on multivariate metric time series (AAAI ’24).</li>
+      <li>Co-developed COKE, a graph-attention, actor-critic causal discovery model that uses expert knowledge and process order to learn from sensor data with ~90% missing values without imputation, improving causal-graph F1 by 85% over the best baseline on real fab data (CIKM ’24).</li>
+    </ul>
+  </div>
+</details>
+
+<details class="pub job">
+  <summary><span class="pub-badge">2021.01 – 2025.01</span> <b>Research Scientist (Intern)</b>, GoEdge.ai, Hsinchu, Taiwan
+    <span class="pub-authors">Time Series Analysis · Large Foundation Models · Causal Discovery</span>
+  </summary>
+  <div class="pub-body">
+    <ul class="job-points">
+      <li>Developed LLM4TS, a two-stage fine-tuning framework that aligns pre-trained LLMs with time series, outperforming state-of-the-art forecasters on 7 benchmarks; with only 5% of the training data, it beats the best baseline trained on 10% (ACM TIST ’25, 600+ citations).</li>
+      <li>Improved segmentation accuracy by 10.86% on a proprietary industrial dataset from GoEdge.ai’s vendor by developing PromptTSS, a prompting-based model that adapts to evolving production patterns with minimal labeled data (CIKM ’25).</li>
+    </ul>
+  </div>
+</details>
+
+<details class="pub job">
+  <summary><span class="pub-badge">2019.07 – 2020.12</span> <b>Machine Learning Engineer</b>, TSMC, Hsinchu, Taiwan
+    <span class="pub-authors">Root Cause Analysis</span>
+  </summary>
+  <div class="pub-body">
+    <ul class="job-points">
+      <li>Built ensemble-model root-cause analysis on wafer sensor data to improve yield, and developed the core kernel of the defect-mining platform.</li>
+    </ul>
+  </div>
+</details>
+
+# 📖 Education
+
+- *2021.09 – 2026.03*, **National Yang Ming Chiao Tung University (NYCU), Taiwan**, PhD in Computer Science  
+- *2025.02 – 2026.02*, **University of California, Los Angeles (UCLA), USA**, Visiting Graduate Researcher in Computer Science  
+- *2016.09 – 2018.09*, **National Chiao Tung University (NCTU), Taiwan**, MSc in Computer Science and Engineering  
+- *2012.09 – 2016.06*, **National Chiao Tung University (NCTU), Taiwan**, BSc in Electrical and Computer Engineering
+
+# 📝 Publications
 
 <p class="pub-hint"><i>Click a paper to expand its figure and abstract.</i></p>
 
