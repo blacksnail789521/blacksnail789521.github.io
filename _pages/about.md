@@ -29,13 +29,6 @@ My research focuses on Time Series Analysis, Foundation Models, Multimodal Learn
 </p>
 
 
-# 📖 Education
-
-- *2021.09 – 2026.03*, **National Yang Ming Chiao Tung University (NYCU), Taiwan**, PhD in Computer Science  
-- *2025.02 – 2026.02*, **University of California, Los Angeles (UCLA), USA**, Visiting Graduate Researcher in Computer Science  
-- *2016.09 – 2018.09*, **National Chiao Tung University (NCTU), Taiwan**, MSc in Computer Science and Engineering  
-- *2012.09 – 2016.06*, **National Chiao Tung University (NCTU), Taiwan**, BSc in Electrical and Computer Engineering
-
 # 💻 Work Experience
 
 - *2026.03 – Now*, **Staff ML Research Scientist**, Pravah, San Francisco, CA, USA  
@@ -49,6 +42,13 @@ My research focuses on Time Series Analysis, Foundation Models, Multimodal Learn
 - *2019.07 – 2020.12*, **Machine Learning Engineer**, TSMC, Hsinchu, Taiwan  
 
 - *2018.04 – 2018.09*, **Machine Learning Engineer (Intern)**, EPISTAR, Hsinchu, Taiwan
+
+# 📖 Education
+
+- *2021.09 – 2026.03*, **National Yang Ming Chiao Tung University (NYCU), Taiwan**, PhD in Computer Science  
+- *2025.02 – 2026.02*, **University of California, Los Angeles (UCLA), USA**, Visiting Graduate Researcher in Computer Science  
+- *2016.09 – 2018.09*, **National Chiao Tung University (NCTU), Taiwan**, MSc in Computer Science and Engineering  
+- *2012.09 – 2016.06*, **National Chiao Tung University (NCTU), Taiwan**, BSc in Electrical and Computer Engineering
 
 # 📝 Publications
 
