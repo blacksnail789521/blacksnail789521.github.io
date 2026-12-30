@@ -1,7 +1,7 @@
 name: Get Citation Data
 
 on:
- # No page_build trigger: each crawl spends ScraperAPI credits, and pushing the
+ # No page_build trigger: each crawl spends a SerpApi search, and pushing the
  # site does not change citation counts.
  workflow_dispatch:
  schedule:
@@ -33,4 +33,4 @@ jobs:
         git push "${remote_repo}" HEAD:google-scholar-stats --force
       env:
         GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
-        SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
+        SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
