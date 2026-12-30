@@ -1,6 +1,6 @@
 """Snapshot a Google Scholar profile into results/*.json.
 
-The page is fetched here (see ROUTES) and only *parsed* with scholarly.
+The page is fetched through ScraperAPI and only *parsed* with scholarly.
 scholarly's own fetching is avoided on purpose: it sends profile pages through
 scraped free proxies first (which crash when a proxy-list site changes layout),
 hides the HTTP status of failures, and gives up after 60s, before ScraperAPI's
@@ -22,22 +22,10 @@ from scholarly.author_parser import AuthorParser
 
 API = 'https://api.scraperapi.com'
 TIMEOUT = 80  # ScraperAPI retries for up to 70s before answering
-# Routes to the page, cheapest first, as (label, ScraperAPI parameters, seconds to
-# wait first). None means a direct request, which is free. Scholar often answers
-# blocked addresses with a 404, and ScraperAPI bills a 404 like a success (25
-# credits for Google) unless retry_404 makes it try other addresses instead.
-ROUTES = [
-    ('direct', None, 0),
-    ('ScraperAPI', {'retry_404': 'true'}, 0),
-    ('direct', None, 30),
-    ('ScraperAPI', {'retry_404': 'true'}, 15),
-    ('ScraperAPI premium', {'retry_404': 'true', 'premium': 'true'}, 15),
-]
-BROWSER = {
-    'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 '
-                  '(KHTML, like Gecko) Chrome/140.0 Safari/537.36',
-    'Accept-Language': 'en-US,en',
-}
+# Without retry_404, ScraperAPI bills a 404 (25 credits for Google). Scholar's
+# "automated queries" block page shows up as a 404, so this keeps blocks free.
+PARAMS = {'retry_404': 'true'}
+WAITS = [0, 60]  # seconds to wait before each attempt
 MAX_DROP = 0.2  # small citation drops are normal (Scholar merges duplicates)
 
 logging.basicConfig(level=logging.INFO, format='%(message)s')
@@ -76,15 +64,9 @@ class ScraperNav:
         except (CrawlError, ValueError, AttributeError):
             log.info('ScraperAPI credits used %s: unavailable', when)
 
-    def _fetch(self, url, params):
+    def _fetch(self, url):
         """Return the profile page as soup, or raise CrawlError saying why not."""
-        if params is None:
-            try:
-                r = requests.get(url, headers=BROWSER, timeout=30)
-            except requests.RequestException as e:
-                raise CrawlError(type(e).__name__) from None
-        else:
-            r = self._get('/', TIMEOUT, url=url, **params)
+        r = self._get('/', TIMEOUT, url=url, **PARAMS)
         soup = BeautifulSoup(r.text.replace('\xa0', ' '), 'html.parser')
         if r.status_code == 200 and soup.find('div', id='gsc_prf_in'):
             return soup
@@ -94,20 +76,16 @@ class ScraperNav:
         raise CrawlError(f'HTTP {r.status_code}, not a profile page: {text}')
 
     def _get_soup(self, url):
-        """Fetch a scholar.google.com path, trying each route in turn."""
-        errors = []
-        for label, params, wait in ROUTES:
+        """Fetch a scholar.google.com path."""
+        error = None
+        for wait in WAITS:
             time.sleep(wait)
-            start = time.monotonic()
             try:
-                soup = self._fetch('https://scholar.google.com' + url, params)
+                return self._fetch('https://scholar.google.com' + url)
             except CrawlError as e:
-                log.info('%s failed after %.0fs: %s', label, time.monotonic() - start, e)
-                errors.append(f'{label}: {e}')
-            else:
-                log.info('%s worked after %.0fs', label, time.monotonic() - start)
-                return soup
-        raise CrawlError('Could not fetch the profile. ' + ' | '.join(errors))
+                error = e
+                log.info('Attempt failed: %s', e)
+        raise CrawlError(f'Could not fetch the profile. {error}')
 
 
 def previous_citedby():
