@@ -1,14 +1,19 @@
 name: Get Citation Data
 
 on:
- page_build:
+ # No page_build trigger: each crawl spends ScraperAPI credits, and pushing the
+ # site does not change citation counts.
  workflow_dispatch:
  schedule:
   - cron:  '0 8 * * *'
 
+concurrency:
+  group: google-scholar-crawler
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
     - uses: actions/checkout@v5
     - name: Install Reqs

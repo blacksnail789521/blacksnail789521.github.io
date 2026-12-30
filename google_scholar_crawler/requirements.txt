@@ -1,4 +1,5 @@
-jsonpickle==4.0.5
 scholarly==1.7.11
 httpx==0.23.3
 bibtexparser==1.4.4
+beautifulsoup4==4.15.0
+requests==2.34.2
